@@ -1,0 +1,6 @@
+# 不放進 Docker 建置內容：建置產物、本機資料庫、IDE 設定
+target/
+.local-data/
+.idea/
+*.iml
+.vscode/
