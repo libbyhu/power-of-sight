@@ -130,8 +130,8 @@ export function EntryForm({
               aria-pressed={draft.type === opt}
               className={
                 draft.type === opt
-                  ? 'rounded-card bg-amber px-3 py-1.5 text-sm font-medium text-on-amber'
-                  : 'rounded-card border border-edge px-3 py-1.5 text-sm text-muted hover:border-amber hover:text-amber'
+                  ? 'min-h-[44px] rounded-card bg-amber px-4 py-1.5 text-sm font-medium text-on-amber sm:min-h-0 sm:px-3'
+                  : 'min-h-[44px] rounded-card border border-edge px-4 py-1.5 text-sm text-muted hover:border-amber hover:text-amber sm:min-h-0 sm:px-3'
               }
             >
               {tTypes(opt)}
@@ -250,8 +250,9 @@ export function EntryForm({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 border-t border-edge pt-4">
-        <button type="submit" disabled={saving} className={primaryButton}>
+      {/* 手機上固定在畫面底部：只填名稱就能直接儲存，不必滑過所有選填欄位 */}
+      <div className="sticky bottom-0 -mx-5 flex flex-wrap items-center gap-3 border-t border-edge bg-night/95 px-5 py-3 backdrop-blur sm:static sm:mx-0 sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-4 sm:backdrop-blur-none">
+        <button type="submit" disabled={saving} className={`${primaryButton} flex-1 sm:flex-none`}>
           {saving ? t('saving') : submitLabel}
         </button>
         {children}

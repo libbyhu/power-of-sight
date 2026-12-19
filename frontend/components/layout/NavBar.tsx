@@ -40,7 +40,11 @@ export function NavBar({ signedIn }: { signedIn: boolean }) {
 
         <div className="flex items-center gap-4">
           {signedIn ? (
-            <Link href="/settings" aria-label={t('settings')} className="text-muted hover:text-parchment">
+            <Link
+              href="/settings"
+              aria-label={t('settings')}
+              className="-m-3 inline-flex items-center justify-center p-3 text-muted hover:text-parchment"
+            >
               <svg
                 width="20"
                 height="20"
@@ -55,7 +59,7 @@ export function NavBar({ signedIn }: { signedIn: boolean }) {
               </svg>
             </Link>
           ) : (
-            <Link href="/login" className="text-sm text-muted hover:text-parchment">
+            <Link href="/login" className="-my-3 py-3 text-sm text-muted hover:text-parchment">
               {t('login')}
             </Link>
           )}
@@ -64,7 +68,7 @@ export function NavBar({ signedIn }: { signedIn: boolean }) {
       </div>
 
       {signedIn && (
-        <nav className="flex items-center justify-around border-t border-edge px-4 py-2 sm:hidden">
+        <nav className="flex items-stretch border-t border-edge sm:hidden">
           {links.map((link) => (
             <NavLink key={link.href} {...link} small />
           ))}
@@ -75,7 +79,8 @@ export function NavBar({ signedIn }: { signedIn: boolean }) {
 }
 
 function NavLink({ href, label, active, small }: { href: string; label: string; active: boolean; small?: boolean }) {
-  const size = small ? 'text-xs' : 'text-sm';
+  // 手機版的三個入口平分整列寬度，整格都可以點
+  const size = small ? 'flex-1 py-3 text-center text-sm' : 'text-sm';
   return (
     <Link
       href={href}
@@ -95,12 +100,12 @@ function LanguageSwitch() {
   const href = query ? `${pathname}?${query}` : pathname;
 
   return (
-    <div className="flex gap-2 text-xs text-muted">
-      <Link href={href} locale="zh-TW" className="hover:text-parchment">
+    <div className="flex items-center text-sm text-muted sm:text-xs">
+      <Link href={href} locale="zh-TW" className="-my-3 px-2 py-3 hover:text-parchment">
         中
       </Link>
       <span aria-hidden>/</span>
-      <Link href={href} locale="en" className="hover:text-parchment">
+      <Link href={href} locale="en" className="-my-3 px-2 py-3 hover:text-parchment">
         EN
       </Link>
     </div>

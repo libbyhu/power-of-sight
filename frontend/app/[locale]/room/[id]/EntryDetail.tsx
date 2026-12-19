@@ -55,22 +55,29 @@ export function EntryDetail({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link href="/room" className="text-sm text-muted hover:text-amber">
+      <Link href="/room" className="-my-3 self-start py-3 text-sm text-muted hover:text-amber">
         ← {t('backToRoom')}
       </Link>
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-[200px_1fr]">
-        <div className="w-full max-w-[200px]">
+      {/* 手機：封面縮小放在標題左邊，表單排在下方整列；桌機：封面一欄，標題與表單一欄 */}
+      <div className="grid grid-cols-[88px_1fr] items-start gap-x-4 gap-y-6 sm:grid-cols-[200px_1fr] sm:gap-x-8">
+        <div className="w-full sm:row-span-2">
           <Cover url={entry.coverUrl} title={entry.title} type={entry.type} />
         </div>
 
-        <div className="flex flex-col gap-6">
-          <div>
-            <p className="text-xs uppercase tracking-wider text-muted/80">{tTypes(entry.type)}</p>
-            <h1 className="font-serif text-2xl text-parchment">{entry.title}</h1>
-            {entry.originalTitle && <p className="text-sm text-muted">{entry.originalTitle}</p>}
-          </div>
+        <div>
+          <p className="text-xs uppercase tracking-wider text-muted/80">{tTypes(entry.type)}</p>
+          <h1 className="font-serif text-2xl text-parchment">{entry.title}</h1>
+          {entry.originalTitle && <p className="text-sm text-muted">{entry.originalTitle}</p>}
+          {/* 備註直接顯示在標題下方，不必捲到表單裡才看得到 */}
+          {entry.review && (
+            <blockquote className="mt-3 whitespace-pre-line border-l-2 border-amber/60 pl-3 text-sm leading-relaxed text-parchment/90">
+              {entry.review}
+            </blockquote>
+          )}
+        </div>
 
+        <div className="col-span-2 flex flex-col gap-6 sm:col-span-1 sm:col-start-2">
           {/* key 換掉時表單會用最新資料重新建立（儲存後 version 會 +1） */}
           <EntryForm
             key={entry.version}
@@ -95,14 +102,14 @@ export function EntryDetail({ id }: { id: string }) {
                   <button
                     type="button"
                     onClick={handleDelete}
-                    className="rounded-card bg-heart px-3 py-1.5 text-sm text-on-amber"
+                    className="min-h-[44px] rounded-card bg-heart px-3 py-1.5 text-sm text-on-amber"
                   >
                     {t('deleteYes')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="text-sm text-muted hover:text-parchment"
+                    className="min-h-[44px] px-2 text-sm text-muted hover:text-parchment"
                   >
                     {t('deleteNo')}
                   </button>
@@ -111,7 +118,7 @@ export function EntryDetail({ id }: { id: string }) {
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="text-sm text-muted hover:text-heart"
+                  className="min-h-[44px] px-2 text-sm text-muted hover:text-heart"
                 >
                   {t('delete')}
                 </button>

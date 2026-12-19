@@ -179,7 +179,7 @@ export function RoomView() {
           ))}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <div className="flex flex-wrap gap-x-4 text-sm sm:gap-y-1">
             <TabLink active={!status} onClick={() => updateFilter('status', null)}>
               {t('allStatuses')}
             </TabLink>
@@ -251,8 +251,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       className={
         active
-          ? 'rounded-card border border-amber bg-amber px-3 py-1 text-sm font-bold text-on-amber shadow-pixel'
-          : 'rounded-card border border-edge bg-surface px-3 py-1 text-sm text-muted transition-colors hover:border-amber hover:text-amber'
+          ? 'min-h-[44px] rounded-card border border-amber bg-amber px-3 py-1 text-sm font-bold text-on-amber shadow-pixel sm:min-h-0'
+          : 'min-h-[44px] rounded-card border border-edge bg-surface px-3 py-1 text-sm text-muted transition-colors hover:border-amber hover:text-amber sm:min-h-0'
       }
     >
       {children}
@@ -268,8 +268,8 @@ function TabLink({ active, onClick, children }: { active: boolean; onClick: () =
       aria-pressed={active}
       className={
         active
-          ? 'border-b-2 border-amber pb-0.5 font-medium text-amber'
-          : 'border-b-2 border-transparent pb-0.5 text-muted hover:text-parchment'
+          ? 'border-b-2 border-amber py-2 font-medium text-amber sm:py-0 sm:pb-0.5'
+          : 'border-b-2 border-transparent py-2 text-muted hover:text-parchment sm:py-0 sm:pb-0.5'
       }
     >
       {children}
