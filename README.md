@@ -27,11 +27,11 @@
 | 測試 | JUnit 5 + MockMvc 整合測試（18 項） |
 
 ```
-瀏覽器 ──► Next.js (:3000) ──/api/*──► Spring Boot (:8080) ──► H2 / PostgreSQL
-            畫面與雙語          轉址         登入、權限、商業邏輯
+瀏覽器 ──► Next.js（Vercel）──/api/*──► Spring Boot（Railway，Docker）──► PostgreSQL（Neon）
+            畫面與雙語          轉址       登入、權限、商業邏輯
 ```
 
-瀏覽器只跟 Next.js 說話，`/api/*` 由 Next.js 轉給 Spring Boot。前後端在同一個網址下，登入 cookie 不必處理跨網域。
+瀏覽器只跟 Next.js 說話，`/api/*` 由 Next.js 轉給 Spring Boot。前後端在同一個網址下，登入 cookie 不必處理跨網域。本機開發時是同樣的結構：Next.js 在 `:3000`，Spring Boot 在 `:8080`，資料庫預設為 H2。
 
 ## 在自己電腦上跑起來
 
@@ -78,6 +78,7 @@ cd ../backend; .\mvnw.cmd spotless:apply
 
 ```
 backend/                 Spring Boot
+  Dockerfile             正式環境的映像檔（JDK 建置、JRE 執行）
   src/main/java/com/powerofsight/
     controller/          接收 HTTP 請求、驗證格式
     service/             商業邏輯：權限、交易、版本檢查
@@ -89,6 +90,7 @@ backend/                 Spring Boot
   src/main/resources/db/migration/   Flyway 資料表版本
   src/test/              整合測試
 frontend/                Next.js
+  vercel.json            Vercel 設定（函式區域）
   app/[locale]/          頁面：首頁、登入、註冊、我的書房、新增、作品、佈置書房、設定
   components/            共用元件
   lib/api/               呼叫後端的函式與型別
@@ -103,9 +105,13 @@ docs/                    設計文件
 - **登入安全**：密碼用 BCrypt；JWT 放在 httpOnly、SameSite=Lax 的 cookie，前端 JavaScript 讀不到；帳號不存在時也跑一次密碼比對，避免從回應時間猜出哪些 Email 註冊過。
 - **不強迫分類**：資料表只有一個 `type` 欄位，用來決定「作者／導演」怎麼稱呼，不建立主題頻道。
 - **程式繪製的像素場景**：開場動畫與首頁主視覺共用同一個繪圖模組（`frontend/lib/castle`），第一次造訪自動播放，可跳過、可重播，並尊重系統的「減少動態效果」設定。
+- **部署與成本**：三個服務都放在新加坡區域，靠近使用者也彼此靠近。後端的連線池在閒置一分鐘後關閉所有連線，讓 Neon 的資料庫可以自動暫停；Docker 映像檔固定 heap 上限，讓記憶體用量與費用可預期。CI 通過後才會部署。
+- **手機優先的表單**：輸入框在手機上使用 16px 字（避免 iOS Safari 自動放大），可點擊的元素至少 44px；新增與編輯時，儲存按鈕固定在畫面底部，只填名稱就能存。
 
 更多細節：[開發規範](docs/00-開發規範.md) · [架構](docs/01-架構與技術選型.md) · [資料庫](docs/02-資料庫設計.md) · [API](docs/03-API規格.md) · [進度與規劃](docs/04-進度與規劃.md) · [上線路線圖](docs/05-上線路線圖.md) · [部署](docs/06-部署.md)
 
 ## 版本沿革
 
 v1–v7 使用 Next.js + Supabase。v8 把後端改寫成 Spring Boot，四個分區（書庫、電影、影集、動漫）合併成一間「我的書房」，介面改為深色的古堡交誼廳風格，首頁加入開場動畫。
+
+[v0.9.0](https://github.com/libbyhu/power-of-sight/releases/tag/v0.9.0)（2026-12）：第一次正式上線，部署到 Vercel、Railway 與 Neon，並完成手機版面調整。
