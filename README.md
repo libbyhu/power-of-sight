@@ -5,6 +5,8 @@
 > 一間屬於你的魔法書房：書、電影、影集、動漫都可以自在地放在一起。
 > *A personal room for everything you've read and watched — no sorting required.*
 
+**線上版本：** https://power-of-sight.vercel.app
+
 ![首頁：古堡圖書交誼廳](docs/images/castle-lounge.png)
 
 每位會員有一間私人書房，可以命名、寫介紹，把讀過、看過、想看的作品都放進來。
@@ -20,7 +22,8 @@
 | 前端 | Next.js 16（App Router）、React 19、TypeScript、Tailwind CSS、next-intl（繁中 / English） |
 | 後端 | Spring Boot 3.5、Java 21、Spring Security、Spring Data JPA、Flyway |
 | 登入 | Email + 密碼（BCrypt），後端簽發 JWT，放在 httpOnly cookie |
-| 資料庫 | 本機 H2（免安裝）；正式環境 PostgreSQL（`docker-compose.yml`） |
+| 資料庫 | 本機 H2（免安裝）；正式環境 PostgreSQL 18（Neon）；本機可用 `docker-compose.yml` 模擬 |
+| 部署 | Vercel（前端）、Railway（後端，Docker）、Neon（PostgreSQL），皆位於新加坡區域 |
 | 測試 | JUnit 5 + MockMvc 整合測試（18 項） |
 
 ```

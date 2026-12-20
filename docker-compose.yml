@@ -3,7 +3,7 @@
 #   docker compose up -d
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine # 與正式環境（Neon）相同的主要版本
     environment:
       POSTGRES_DB: power_of_sight
       POSTGRES_USER: pos
@@ -11,6 +11,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432" # 只接受本機連線
     volumes:
-      - pos-db:/var/lib/postgresql/data
+      # PostgreSQL 18 的映像檔把資料放在 /var/lib/postgresql/18/docker，volume 掛在上一層
+      - pos-db-18:/var/lib/postgresql
 volumes:
-  pos-db:
+  pos-db-18:
