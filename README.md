@@ -59,7 +59,7 @@ npm run dev
 
 Open http://localhost:3000, create a room, and start adding entries.
 
-**Using PostgreSQL** (optional, requires Docker): see [Switching to PostgreSQL](docs/02-資料庫設計.md#切換到-postgresql) (in Chinese).
+**Using PostgreSQL** (optional, requires Docker): see [Switching to PostgreSQL](docs/02-資料庫設計.md#切換到-postgresql) (in Traditional Chinese).
 
 **Backend tests**
 
@@ -97,8 +97,8 @@ frontend/                Next.js
   app/[locale]/          Pages: home, sign in, register, room, add, entry, room settings, settings
   components/            Shared components
   lib/api/               API client and types
-  messages/              Chinese and English strings
-docs/                    Design documents (in Chinese)
+  messages/              Traditional Chinese and English strings
+docs/                    Design documents (in Traditional Chinese)
 ```
 
 ## Design notes
@@ -111,7 +111,7 @@ docs/                    Design documents (in Chinese)
 - **Deployment and cost.** All three services run in Singapore, close to users and to each other. The backend connection pool closes every connection after one minute idle, so the Neon database can suspend itself. The Docker image caps the JVM heap to keep memory use and cost predictable. Deployments run only after CI passes.
 - **Mobile-first forms.** Inputs use 16px text on small screens (iOS Safari otherwise zooms in), touch targets are at least 44px, and the save button stays pinned to the bottom of the screen, so an entry can be saved with just a title.
 
-Design documents (in Chinese): [Development guide](docs/00-開發規範.md) · [Architecture](docs/01-架構與技術選型.md) · [Database](docs/02-資料庫設計.md) · [API](docs/03-API規格.md) · [Progress](docs/04-進度與規劃.md) · [Roadmap](docs/05-上線路線圖.md) · [Deployment](docs/06-部署.md)
+Design documents (in Traditional Chinese): [Development guide](docs/00-開發規範.md) · [Architecture](docs/01-架構與技術選型.md) · [Database](docs/02-資料庫設計.md) · [API](docs/03-API規格.md) · [Progress](docs/04-進度與規劃.md) · [Roadmap](docs/05-上線路線圖.md) · [Deployment](docs/06-部署.md)
 
 ## History
 
