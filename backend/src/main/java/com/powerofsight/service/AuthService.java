@@ -9,6 +9,8 @@ import com.powerofsight.repository.RoomRepository;
 import com.powerofsight.repository.UserRepository;
 import java.util.Locale;
 import java.util.UUID;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,11 +25,16 @@ public class AuthService {
     /** 帳號不存在時也比對一次密碼，讓回應時間一致，不洩漏「這個 Email 有沒有註冊過」。 */
     private final String dummyHash;
 
-    public AuthService(UserRepository users, RoomRepository rooms, PasswordEncoder passwordEncoder) {
+    /** Message source identifier */
+    private MessageSource messageSource;
+
+    public AuthService(
+            UserRepository users, RoomRepository rooms, PasswordEncoder passwordEncoder, MessageSource messageSource) {
         this.users = users;
         this.rooms = rooms;
         this.passwordEncoder = passwordEncoder;
         this.dummyHash = passwordEncoder.encode("not-a-real-password");
+        this.messageSource = messageSource;
     }
 
     /** 註冊會員，並同時建立他的書房。兩件事在同一個交易裡，要嘛都成功、要嘛都不做。 */
@@ -39,7 +46,11 @@ public class AuthService {
         }
         String displayName = request.displayName().strip();
         User user = users.save(new User(email, passwordEncoder.encode(request.password()), displayName));
-        rooms.save(new Room(user.getId(), displayName + "的書房"));
+
+        Locale locale = LocaleContextHolder.getLocale();
+        String roomName = messageSource.getMessage("room.default.name", new Object[] {displayName}, locale);
+
+        rooms.save(new Room(user.getId(), roomName));
         return user;
     }
 

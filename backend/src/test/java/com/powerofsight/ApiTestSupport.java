@@ -58,7 +58,7 @@ abstract class ApiTestSupport {
     /** 註冊一位會員，回傳登入 cookie。 */
     Cookie register(String email, String displayName) throws Exception {
         MvcResult result = mvc.perform(withJson(
-                        post("/api/auth/register"),
+                        post("/api/auth/register").header("Accept-Language", "zh-TW,zh;q=0.9"),
                         Map.of("email", email, "password", "password123", "displayName", displayName)))
                 .andReturn();
         if (result.getResponse().getStatus() != 201) {
