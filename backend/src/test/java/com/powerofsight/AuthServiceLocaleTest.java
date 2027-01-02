@@ -7,14 +7,13 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.powerofsight.config.LocaleConfig;
-import java.util.Locale;
-
 import com.powerofsight.dto.RegisterRequest;
 import com.powerofsight.entity.Room;
 import com.powerofsight.entity.User;
 import com.powerofsight.repository.RoomRepository;
 import com.powerofsight.repository.UserRepository;
 import com.powerofsight.service.AuthService;
+import java.util.Locale;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -69,8 +68,8 @@ class AuthServiceLocaleTest {
     }
 
     @Test
-    void registerCreatesJapaneseRoomName() {
-        setRequestLocale("ja-JP,ja;q=0.9");
+    void registerCreatesTraditionalChineseRoomName() {
+        setRequestLocale("zh-TW,zh;q=0.9");
 
         authService.register(new RegisterRequest("alex@example.com", "secret123", " Alex "));
 
@@ -78,7 +77,6 @@ class AuthServiceLocaleTest {
         verify(rooms).save(roomCaptor.capture());
         assertThat(roomCaptor.getValue().getName()).isEqualTo("Alex的書房");
     }
-
 
     @Test
     void registerFallsBackToEnglishForUnsupportedLocale() {

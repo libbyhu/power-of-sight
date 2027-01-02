@@ -9,7 +9,6 @@ import com.powerofsight.repository.RoomRepository;
 import com.powerofsight.repository.UserRepository;
 import java.util.Locale;
 import java.util.UUID;
-
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
@@ -29,7 +28,8 @@ public class AuthService {
     /** Message source identifier */
     private MessageSource messageSource;
 
-    public AuthService(UserRepository users, RoomRepository rooms, PasswordEncoder passwordEncoder, MessageSource messageSource) {
+    public AuthService(
+            UserRepository users, RoomRepository rooms, PasswordEncoder passwordEncoder, MessageSource messageSource) {
         this.users = users;
         this.rooms = rooms;
         this.passwordEncoder = passwordEncoder;
@@ -48,11 +48,7 @@ public class AuthService {
         User user = users.save(new User(email, passwordEncoder.encode(request.password()), displayName));
 
         Locale locale = LocaleContextHolder.getLocale();
-        String roomName = messageSource.getMessage(
-            "room.default.name",
-            new Object[] { displayName },
-            locale
-        );
+        String roomName = messageSource.getMessage("room.default.name", new Object[] {displayName}, locale);
 
         rooms.save(new Room(user.getId(), roomName));
         return user;
